@@ -1,0 +1,81 @@
+posts = []
+while True:
+    print("\n--- SOCIAL MEDIA APP ---")
+    print("1. Create Post")
+    print("2. View Posts")
+    print("3. Like a Post")
+    print("4. Exit")
+    choice = input("Enter your choice: ")
+    if choice == "1":
+        username = input("Enter username: ")
+        content = input("Enter your post: ")
+        posts.append({
+            "username": username,
+            "content": content,
+            "likes": 0
+        })
+        print("Post created successfully!")
+    elif choice == "2":
+        if not posts:
+            print("No posts available.")
+        else:
+            print("\n--- ALL POSTS ---")
+            for i, post in enumerate(posts, 1):
+                print("\nPost:", i)
+                print("Username:", post["username"])
+                print("Content:", post["content"])
+                print("Likes:", post["likes"])
+    elif choice == "3":
+        post_no = int(input("Enter post number to like: "))
+        if 1 <= post_no <= len(posts):
+            posts[post_no - 1]["likes"] += 1
+            print("Post liked successfully!")
+        else:
+            print("Invalid post number!")
+    elif choice == "4":
+        print("Thank you for using Social Media App!")
+        break
+    else:
+        print("Invalid choice! Try again.")
+
+OUTPUT:
+--- SOCIAL MEDIA APP ---
+1. Create Post
+2. View Posts
+3. Like a Post
+4. Exit
+Enter your choice: 1
+Enter username: MAHA
+Enter your post: ENJOYING MY DAY!
+Post created successfully!
+
+--- SOCIAL MEDIA APP ---
+1. Create Post
+2. View Posts
+3. Like a Post
+4. Exit
+Enter your choice: 2
+
+--- ALL POSTS ---
+
+Post: 1
+Username: MAHA
+Content: ENJOYING MY DAY!
+Likes: 0
+
+--- SOCIAL MEDIA APP ---
+1. Create Post
+2. View Posts
+3. Like a Post
+4. Exit
+Enter your choice: 3
+Enter post number to like: 1
+Post liked successfully!
+
+--- SOCIAL MEDIA APP ---
+1. Create Post
+2. View Posts
+3. Like a Post
+4. Exit
+Enter your choice: 4
+Thank you for using Social Media App!
